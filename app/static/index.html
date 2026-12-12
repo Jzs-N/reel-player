@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>REEL · 卷 — 声画工作台</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-media="none">
+
+<svg class="svg-defs" aria-hidden="true">
+  <symbol id="i-reel" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="12" cy="6.6" r="1.55" fill="currentColor"/>
+    <circle cx="16.7" cy="9.3" r="1.55" fill="currentColor"/>
+    <circle cx="16.7" cy="14.7" r="1.55" fill="currentColor"/>
+    <circle cx="12" cy="17.4" r="1.55" fill="currentColor"/>
+    <circle cx="7.3" cy="14.7" r="1.55" fill="currentColor"/>
+    <circle cx="7.3" cy="9.3" r="1.55" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h6.2c1 0 1.8.8 1.8 1.8V20c0-1.2-.9-2-2-2H4zM20 4.5h-6.2c-1 0-1.8.8-1.8 1.8V20c0-1.2.9-2 2-2H20z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M9.5 14h.01M13 14h.01M16.5 14h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2 19 12 8 18.8z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 6 4.5 12 11 18M20 6l-6.5 6L20 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="m13 6 6.5 6L13 18M4 6l6.5 6L4 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 6l-9 6 9 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 6l9 6-9 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.2a2.5 2.5 0 1 0 0 3.6M17.4 10.2a2.5 2.5 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="12" width="6.5" height="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.2 15.2 4.6 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l1.6 2H21v9.5H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16.5" cy="16" rx="2.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 9a5 5 0 0 1 5-5h10l-3-3M20 15a5 5 0 0 1-5 5H5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reveal" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 13h4M16 11v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M7.5 10 12 14.5 16.5 10M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.8-.9 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.8" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="drop-veil" id="drop-veil" hidden>
+  <div class="drop-card">
+    <span class="micro">DROP / 收片</span>
+    <h2>松手，开始冲印。</h2>
+    <p>视频、音频、字幕都可以。文件会先收进本机缓存，再交给 FFmpeg。</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-nav="library" aria-label="回到片库">
+    <svg class="brand-reel" aria-hidden="true"><use href="#i-reel"/></svg>
+    <span class="brand-name">REEL</span>
+    <span class="brand-cn">卷</span>
+  </a>
+  <div class="topbar-trail">
+    <span class="micro">声画工作台 / CINEMA DESK</span>
+    <span class="trail-rule"></span>
+    <span id="topbar-context" class="topbar-context">片库</span>
+  </div>
+  <div class="topbar-tools">
+    <span id="clock" class="clock">--:--</span>
+    <button class="icon-btn" data-action="theme" title="切换日 / 夜" aria-label="切换日 / 夜">
+      <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+    </button>
+    <button class="icon-btn" data-action="help" title="操作说明 (?)" aria-label="操作说明">
+      <svg class="icon"><use href="#i-help"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="主导航">
+    <div class="rail-mark" aria-hidden="true">R</div>
+    <button class="rail-btn is-active" data-nav="library" title="片库 (1)">
+      <svg class="icon"><use href="#i-grid"/></svg><span>片库</span>
+    </button>
+    <button class="rail-btn" data-nav="player" title="放映 (2)">
+      <svg class="icon"><use href="#i-screen"/></svg><span>放映</span>
+    </button>
+    <button class="rail-btn" data-action="toggle-logbook" title="场记本 (L)">
+      <svg class="icon"><use href="#i-book"/></svg><span>场记</span>
+    </button>
+    <button class="rail-btn" data-action="help" title="操作说明 (?)">
+      <svg class="icon"><use href="#i-key"/></svg><span>说明</span>
+    </button>
+    <div class="rail-spacer"></div>
+    <div class="rail-stamp" title="FFmpeg 驱动的万能解码">FF</div>
+  </nav>
+
+  <main class="view library-view" id="view-library">
+    <div class="library-grid">
+      <aside class="places">
+        <div class="sect-label"><span>卷宗</span><em>PLACES</em></div>
+        <div id="locations" class="place-list"></div>
+        <div class="sect-label sect-gap"><span>磁盘</span><em>DISKS</em></div>
+        <div id="drives" class="place-list"></div>
+        <div class="places-foot">
+          <div class="local-stamp">LOCAL<br>ONLY</div>
+          <p>只在本机读取。<br>不上传，不联网。</p>
+        </div>
+      </aside>
+
+      <section class="shelf">
+        <header class="shelf-head">
+          <div class="crumbs" id="crumbs"></div>
+          <div class="shelf-tools">
+            <label class="search">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input id="search" type="search" placeholder="筛选本卷文件" autocomplete="off" spellcheck="false">
+              <kbd>/</kbd>
+            </label>
+            <button class="text-btn" id="btn-up" title="上一级 (Backspace)">
+              <svg class="icon"><use href="#i-up"/></svg><span>上一级</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="recent-block" class="recent-block" hidden>
+          <div class="sect-label"><span>续看</span><em>CONTINUE</em><span class="rule"></span></div>
+          <div id="recent-list" class="recent-list"></div>
+        </div>
+
+        <div class="shelf-title">
+          <h2 id="shelf-name">片库</h2>
+          <span id="shelf-count" class="count">0 件</span>
+          <span class="rule"></span>
+          <span class="shelf-formats micro">MP4 · MKV · AVI · FLV · MOV · TS · MP3 · FLAC · APE · DSD</span>
+        </div>
+
+        <div id="file-grid" class="file-grid"></div>
+        <div id="library-empty" class="empty-shelf" hidden>
+          <span class="empty-code">NO FILM / 空卷</span>
+          <h3>这里还没有胶片。</h3>
+          <p>换一个卷宗，或把文件拖到窗口里。支持的格式比浏览器多得多。</p>
+          <button class="btn-red" data-action="empty-home">打开视频文件夹</button>
+        </div>
+        <div id="library-status" class="library-status" hidden>
+          <span class="status-reel"><svg class="icon"><use href="#i-reel"/></svg></span>
+          <span id="library-status-text">正在读取…</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main class="view player-view" id="view-player" hidden>
+    <div class="player-grid" id="player-grid">
+      <section class="stage">
+        <div class="stage-head">
+          <div class="title-block">
+            <span class="micro" id="stage-kicker">NOW SHOWING / 待机</span>
+            <h1 id="stage-title">未装载</h1>
+          </div>
+          <div class="stage-badges">
+            <span class="badge" id="badge-container">—</span>
+            <span class="badge badge-red" id="badge-mode">—</span>
+            <button class="icon-btn" data-action="reveal" title="在资源管理器中显示" aria-label="在资源管理器中显示">
+              <svg class="icon"><use href="#i-reveal"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="screen" id="screen" tabindex="0">
+          <video id="video" playsinline preload="metadata"></video>
+
+          <div class="audio-deck" id="audio-deck" hidden>
+            <div class="deck-noise" aria-hidden="true"></div>
+            <div class="deck-art" id="deck-art">
+              <div class="vinyl" id="vinyl">
+                <div class="vinyl-label" id="vinyl-label">R</div>
+              </div>
+            </div>
+            <div class="deck-text">
+              <span class="micro">AUDIO / 听音</span>
+              <h2 id="deck-title">—</h2>
+              <p id="deck-artist">—</p>
+              <div class="deck-rule"></div>
+              <div class="deck-meta" id="deck-meta">—</div>
+              <div class="deck-wave">
+                <span class="micro">GROOVE / 声纹</span>
+                <div class="deck-wave-track">
+                  <img id="deck-wave-img" alt="">
+                  <i class="deck-playhead" id="deck-playhead"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-idle" id="screen-idle">
+            <div class="idle-slate">
+              <div class="idle-stripes" aria-hidden="true"></div>
+              <span class="micro">REEL / 待机 · STANDBY</span>
+              <h2>把胶片放进来</h2>
+              <p>从片库选一部，或把文件拖到窗口里。<br>浏览器不认识的容器，交给 FFmpeg 冲印。</p>
+              <div class="idle-actions">
+                <button class="btn-red" data-nav="library">打开片库</button>
+                <button class="btn-ghost" data-action="pick-file">选择文件</button>
+                <button class="btn-ghost" data-action="help">看快捷键</button>
+              </div>
+            </div>
+            <div class="idle-foot">MKV · AVI · WMV · FLV · MOV · TS · MP3 · FLAC · APE · DSD · OPUS · WAV</div>
+          </div>
+
+          <div class="subtitle-layer" id="subtitle-layer" aria-live="polite"></div>
+
+          <div class="screen-hud">
+            <span id="hud-mode">—</span>
+            <span id="hud-res">—</span>
+          </div>
+
+          <button class="center-play" id="center-play" data-action="toggle-play" aria-label="播放 / 暂停">
+            <svg class="icon"><use href="#i-play"/></svg>
+          </button>
+
+          <div class="prepare-overlay" id="prepare-overlay" hidden>
+            <div class="prepare-box">
+              <div class="prepare-reel"><svg><use href="#i-reel"/></svg></div>
+              <span class="micro">DEVELOPING / 正在冲印</span>
+              <div class="prepare-pct" id="prepare-pct">0<span>%</span></div>
+              <div class="prepare-file" id="prepare-file">—</div>
+              <div class="prepare-track"><div class="prepare-fill" id="prepare-fill"></div></div>
+              <div class="prepare-meta"><span id="prepare-mode">转封装</span><span id="prepare-msg">准备中</span></div>
+              <button class="text-btn" id="prepare-cancel">取消这次冲印</button>
+            </div>
+          </div>
+
+          <div class="screen-error" id="screen-error" hidden>
+            <span class="micro">PROJECTION FAILED / 放映故障</span>
+            <h2 id="error-title">这部片子卡住了。</h2>
+            <p id="error-detail">—</p>
+            <div class="error-actions">
+              <button class="btn-red" id="error-retry">强制重编码</button>
+              <button class="btn-ghost" data-nav="library">回片库</button>
+            </div>
+          </div>
+
+          <div class="screen-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="transport" id="transport">
+          <div class="filmstrip" id="filmstrip">
+            <div class="filmstrip-img" id="filmstrip-img"></div>
+            <span class="filmstrip-empty" id="filmstrip-empty">NO FILM / 音频模式</span>
+          </div>
+
+          <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="scrub-rail"></div>
+            <div class="scrub-buffer" id="scrub-buffer"></div>
+            <div class="scrub-played" id="scrub-played"></div>
+            <div class="ab-range" id="ab-range" hidden></div>
+            <div class="ab-marker ab-a" id="ab-marker-a" hidden><span>A</span></div>
+            <div class="ab-marker ab-b" id="ab-marker-b" hidden><span>B</span></div>
+            <div class="scrub-handle" id="scrub-handle"></div>
+            <div class="scrub-hover" id="scrub-hover" hidden>
+              <img id="scrub-hover-img" alt="">
+              <span id="scrub-hover-time">00:00</span>
+            </div>
+          </div>
+
+          <div class="transport-row">
+            <div class="transport-left">
+              <button class="icon-btn" data-action="prev" title="上一部 (Ctrl+←)" aria-label="上一部"><svg class="icon"><use href="#i-prev"/></svg></button>
+              <button class="icon-btn" data-action="back" title="后退 10 秒 (←)" aria-label="后退 10 秒"><svg class="icon"><use href="#i-back"/></svg></button>
+              <button class="play-key" id="play-key" data-action="toggle-play" aria-label="播放 / 暂停">
+                <svg class="icon icon-play"><use href="#i-play"/></svg>
+                <svg class="icon icon-pause"><use href="#i-pause"/></svg>
+              </button>
+              <button class="icon-btn" data-action="fwd" title="前进 10 秒 (→)" aria-label="前进 10 秒"><svg class="icon"><use href="#i-fwd"/></svg></button>
+              <button class="icon-btn" data-action="next" title="下一部 (Ctrl+→)" aria-label="下一部"><svg class="icon"><use href="#i-next"/></svg></button>
+            </div>
+
+            <div class="timecode" aria-live="off">
+              <span id="tc-now">00:00:00</span>
+              <span class="slash">/</span>
+              <span id="tc-dur">00:00:00</span>
+              <span class="tc-frame" id="tc-frame">00</span>
+            </div>
+
+            <div class="transport-right">
+              <div class="vu" title="立体声电平">
+                <span>L</span>
+                <div class="vu-track"><i id="vu-l"></i></div>
+                <div class="vu-track"><i id="vu-r"></i></div>
+                <span>R</span>
+              </div>
+              <button class="icon-btn" id="mute-btn" data-action="mute" title="静音 (Shift+M)" aria-label="静音"><svg class="icon"><use href="#i-volume"/></svg></button>
+              <input id="volume" class="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+              <button class="text-key" id="speed-btn" data-action="speed" title="播放速度">1×</button>
+              <button class="text-key" id="ab-btn" data-action="ab" title="A/B 循环 ([ 设 A，] 设 B)">A–B</button>
+              <button class="icon-btn" id="cc-btn" data-action="cc" title="字幕 (C)" aria-label="字幕"><svg class="icon"><use href="#i-cc"/></svg></button>
+              <button class="icon-btn" data-action="pip" title="画中画" aria-label="画中画"><svg class="icon"><use href="#i-pip"/></svg></button>
+              <button class="icon-btn" data-action="fullscreen" title="全屏 (F)" aria-label="全屏"><svg class="icon"><use href="#i-full"/></svg></button>
+              <button class="icon-btn" data-action="more" title="更多" aria-label="更多"><svg class="icon"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="logbook" id="logbook" aria-label="场记本">
+        <header class="logbook-head">
+          <div>
+            <span class="micro">LOGBOOK / 场记</span>
+            <h2 id="logbook-title">未装载</h2>
+          </div>
+          <button class="icon-btn" data-action="toggle-logbook" title="收起场记本" aria-label="收起场记本">
+            <svg class="icon"><use href="#i-x"/></svg>
+          </button>
+        </header>
+
+        <nav class="log-tabs" role="tablist" aria-label="场记本分页">
+          <button class="is-active" data-tab="marks" role="tab" aria-selected="true">场记 <em>01</em></button>
+          <button data-tab="tracks" role="tab" aria-selected="false">轨道 <em>02</em></button>
+          <button data-tab="output" role="tab" aria-selected="false">输出 <em>03</em></button>
+        </nav>
+
+        <div class="log-panels">
+          <section class="log-panel is-active" data-panel="marks" role="tabpanel">
+            <div class="mark-bar">
+              <button class="btn-red" id="add-mark">记一帧 <kbd>M</kbd></button>
+              <span id="mark-count" class="micro">0 条</span>
+            </div>
+            <div id="marks-list" class="marks-list">
+              <div class="panel-empty">还没有标记。<br>看到要紧的一帧，按 <kbd>M</kbd>。</div>
+            </div>
+            <div class="notes-block">
+              <div class="sect-label"><span>手记</span><em>NOTES</em><span class="rule"></span></div>
+              <textarea id="notes" placeholder="写下关于这部片子的只言片语…" spellcheck="false"></textarea>
+            </div>
+          </section>
+
+          <section class="log-panel" data-panel="tracks" role="tabpanel" hidden>
+            <div class="sect-label"><span>档案</span><em>FILE</em><span class="rule"></span></div>
+            <div class="info-grid" id="media-info">
+              <span>容器</span><b>—</b><span>画面</span><b>—</b><span>声音</span><b>—</b><span>体积</span><b>—</b>
+            </div>
+
+            <div class="sect-label sect-gap"><span>音轨</span><em>AUDIO</em><span class="rule"></span></div>
+            <div id="audio-tracks" class="track-list"><div class="panel-empty">未装载。</div></div>
+
+            <div class="sect-label sect-gap"><span>字幕</span><em>SUBTITLES</em><span class="rule"></span></div>
+            <div id="subtitle-tracks" class="sub-list"><div class="panel-empty">未发现字幕。</div></div>
+            <div class="sub-controls">
+              <label class="file-load">载入本地字幕<input id="sub-file" type="file" accept=".srt,.vtt"></label>
+              <div class="offset">
+                <span class="micro">偏移</span>
+                <button class="mini-btn" data-action="sub-offset" data-delta="-0.5">−0.5</button>
+                <b id="sub-offset">0.0s</b>
+                <button class="mini-btn" data-action="sub-offset" data-delta="0.5">+0.5</button>
+              </div>
+            </div>
+            <div class="sub-size">
+              <span class="micro">字号</span>
+              <input id="sub-size" type="range" min="16" max="34" step="1" value="22" aria-label="字幕字号">
+              <b id="sub-size-val">22</b>
+            </div>
+            <div class="scope-wrap">
+              <span class="micro">SCOPE / 示波</span>
+              <canvas id="scope" width="600" height="160"></canvas>
+            </div>
+          </section>
+
+          <section class="log-panel" data-panel="output" role="tabpanel" hidden>
+            <div class="sect-label"><span>区间</span><em>IN / OUT</em><span class="rule"></span></div>
+            <div class="ab-readout">
+              <div><span class="micro">A</span><b id="ab-a-time">—</b></div>
+              <div><span class="micro">B</span><b id="ab-b-time">—</b></div>
+              <button class="mini-btn" data-action="ab-clear">清除</button>
+            </div>
+            <div class="ab-actions">
+              <button class="mini-btn" data-action="set-a">取当前为 A</button>
+              <button class="mini-btn" data-action="set-b">取当前为 B</button>
+              <button class="mini-btn" data-action="ab-toggle" id="ab-toggle-btn">循环：关</button>
+            </div>
+
+            <div class="sect-label sect-gap"><span>剪一段</span><em>EXPORT CLIP</em><span class="rule"></span></div>
+            <form id="clip-form" class="clip-form" autocomplete="off">
+              <label class="field"><span>入点</span><input id="clip-start" type="text" value="00:00:00.000"></label>
+              <label class="field"><span>出点</span><input id="clip-end" type="text" value="00:00:00.000"></label>
+              <label class="field field-wide"><span>文件名</span><input id="clip-name" type="text" placeholder="沿用原文件名"></label>
+              <div class="seg" id="clip-mode" role="group" aria-label="导出模式">
+                <button type="button" class="is-active" data-mode="exact">精确重编码</button>
+                <button type="button" data-mode="fast">快速复制</button>
+              </div>
+              <button type="submit" class="btn-red btn-wide" id="clip-submit">
+                <svg class="icon"><use href="#i-export"/></svg> 导出片段
+              </button>
+            </form>
+            <div class="clip-progress" id="clip-progress" hidden>
+              <div class="clip-track"><i id="clip-fill"></i></div>
+              <div class="clip-meta"><span id="clip-msg">准备中</span><b id="clip-pct">0%</b></div>
+            </div>
+            <div class="clip-result" id="clip-result" hidden>
+              <span class="micro">EXPORTED / 已导出</span>
+              <b id="clip-result-name">—</b>
+              <div class="clip-actions">
+                <a id="clip-download" class="text-btn" href="#" download>下载片段</a>
+                <button class="text-btn" id="clip-reveal">打开文件夹</button>
+              </div>
+            </div>
+
+            <div class="sect-label sect-gap"><span>静帧</span><em>STILL</em><span class="rule"></span></div>
+            <div class="still-row">
+              <button class="btn-ghost" id="btn-still"><svg class="icon"><use href="#i-camera"/></svg> 截取当前帧</button>
+              <span class="micro" id="still-hint">PNG</span>
+            </div>
+
+            <div class="output-foot">
+              <button class="text-btn" data-action="reveal">在资源管理器中显示</button>
+              <button class="text-btn" data-action="shutdown">退出 REEL</button>
+            </div>
+          </section>
+        </div>
+
+        <footer class="logbook-foot">
+          <span id="logbook-file">—</span>
+          <span>REEL 1.0 / FFmpeg</span>
+        </footer>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="popover" id="speed-pop" hidden>
+  <span class="micro">RATE / 速度</span>
+  <div class="speed-grid">
+    <button data-rate="0.5">0.5×</button>
+    <button data-rate="0.75">0.75×</button>
+    <button data-rate="1" class="is-active">1×</button>
+    <button data-rate="1.25">1.25×</button>
+    <button data-rate="1.5">1.5×</button>
+    <button data-rate="2">2×</button>
+  </div>
+  <label class="switch"><input id="preserve-pitch" type="checkbox" checked><span></span>保持音高</label>
+  <label class="switch"><input id="tape-stop" type="checkbox"><span></span>磁带停转</label>
+  <p class="pop-note">磁带停转会在暂停时把声音拖慢，像老式开盘机。</p>
+</div>
+
+<div class="popover" id="more-pop" hidden>
+  <button class="pop-item" data-action="help"><svg class="icon"><use href="#i-key"/></svg>操作说明</button>
+  <button class="pop-item" data-action="theme"><svg class="icon"><use href="#i-moon"/></svg>切换日 / 夜</button>
+  <button class="pop-item" data-action="shutdown"><svg class="icon"><use href="#i-x"/></svg>退出 REEL</button>
+  <div class="pop-foot">REEL 1.0 · LOCAL ONLY</div>
+</div>
+
+<div class="modal" id="help-modal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <header>
+      <div><span class="micro">MANUAL / 操作说明</span><h2 id="help-title">键盘比鼠标快。</h2></div>
+      <button class="icon-btn" data-action="help" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="help-grid">
+      <div>
+        <h3>放映</h3>
+        <dl><dt>空格 / K</dt><dd>播放 · 暂停</dd><dt>← / →</dt><dd>后退 / 前进 10 秒</dd><dt>J / L</dt><dd>后退 / 前进 30 秒</dd><dt>0 – 9</dt><dd>跳到 0% – 90%</dd><dt>F</dt><dd>全屏</dd><dt>P</dt><dd>画中画</dd></dl>
+      </div>
+      <div>
+        <h3>场记</h3>
+        <dl><dt>M</dt><dd>记一帧</dd><dt>[ / ]</dt><dd>设 A / B 点</dd><dt>R</dt><dd>开关 A/B 循环</dd><dt>C</dt><dd>字幕开关</dd><dt>, / .</dt><dd>字幕偏移 −0.5 / +0.5 秒</dd><dt>S</dt><dd>截取当前帧</dd></dl>
+      </div>
+      <div>
+        <h3>片库</h3>
+        <dl><dt>Ctrl+1 / Ctrl+2</dt><dd>片库 / 放映台</dd><dt>/</dt><dd>筛选当前卷</dd><dt>Backspace</dt><dd>上一级</dd><dt>Enter</dt><dd>打开选中项</dd><dt>Esc</dt><dd>关闭浮层</dd><dt>?</dt><dd>这份说明</dd></dl>
+      </div>
+    </div>
+    <footer>
+      <span>文件只在本机读取。FFmpeg 6.1 负责冲印浏览器不认识的格式。</span>
+      <span class="micro">REEL · 卷</span>
+    </footer>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input id="file-picker" type="file" accept="video/*,audio/*,.mkv,.avi,.flv,.wmv,.ts,.m2ts,.mov,.webm,.flac,.ape,.wma,.opus,.m4a,.aac" multiple hidden>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
